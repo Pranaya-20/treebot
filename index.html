@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RealForestry Tree Identification</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin:0; }
+    header { background: #2d572c; color: white; padding: 20px; text-align: center; }
+    main { display: flex; flex-wrap: wrap; justify-content: center; padding: 20px; }
+    .form-section, .camera-section {
+      background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 20px; margin: 10px; flex:1; min-width:300px;
+    }
+    h2 { color: #2d572c; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 8px; border:1px solid #ccc; border-radius:5px; box-sizing: border-box;
+    }
+    button {
+      background: #2d572c; color:white; border:none; padding:10px 20px;
+      font-size:16px; border-radius:5px; cursor:pointer; width: 100%;
+    }
+    button:hover { background: #244722; }
+    video, img { width:100%; max-width:400px; border-radius:10px; margin-top:10px; }
+    .info { font-size: 0.9em; color: #666; }
+    
+    /* --- NEW STYLES FOR THE RESULT CARD --- */
+    #analysis-result {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #f9f9f9;
+      display: none; /* Hidden by default */
+    }
+    #analysis-result h3 {
+      margin-top: 0;
+      color: #2d572c;
+    }
+    #analysis-result p {
+      margin: 8px 0;
+      font-size: 1.1em;
+    }
+    #analysis-result .label {
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+  <script src="https://unpkg.com/h3-js@4.0.0/dist/h3-js.umd.js"></script>
+</head>
+<body>
+  <header><h1>RealForestry Tree Identification</h1></header>
+  <main>
+    <section class="form-section">
+      <h2>Tree & User Details</h2>
+      <div class="form-group"><label>Name:</label><input id="name" type="text" placeholder="Enter your name"></div>
+      <div class="form-group"><label>Email:</label><input id="email" type="email" placeholder="Enter your email"></div>
+      <div class="form-group"><label>Mobile Number:</label><input id="mobile" type="text" placeholder="Enter mobile number"></div>
+      <div class="form-group"><label>Relation to Tree:</label><select id="relation"><option>Select</option><option>Owner</option><option>Arborist</option><option>Farmer</option><option>Green Initiator</option><option>Authenticator</option></select></div>
+      <div class="form-group"><label>Organisation Name:</label><input id="org" type="text" placeholder="Enter organization"></div>
+      <div class="form-group"><label>WhatsApp Number:</label><input id="whatsapp" type="text" placeholder="Enter WhatsApp number"></div>
+      <div class="form-group"><label>Forestry Type:</label><select id="forestry"><option>Select</option><option>Farm forestry</option><option>Community forestry</option><option>Extension forestry</option><option>Nursery forestry</option></select></div>
+      <div class="form-group"><label>Location:</label><input id="location" type="text" readonly placeholder="Fetching location..."><div class="info">H3 Code: <span id="h3code">Fetching...</span></div></div>
+      <div class="form-group"><label>Tree Name (Local):</label><input id="treeLocal" type="text" placeholder="Enter local tree name"></div>
+      <div class="form-group"><button id="submitData">Submit Data</button></div>
+    </section>
+    
+    <section class="camera-section">
+      <h2>Camera Capture & Analysis</h2>
+      <video id="camera" autoplay playsinline></video><br>
+      
+      <!-- NEW: Input for distance -->
+      <div class="form-group" style="margin-top: 15px;">
+        <label for="distance">Distance to Tree (in meters):</label>
+        <input id="distance" type="number" step="0.1" placeholder="e.g., 4.5">
+      </div>
+
+      <button id="capture">Capture & Analyze</button>
+      <canvas id="snapshot" style="display:none;"></canvas>
+      
+      <!-- This div will now show the captured image preview -->
+      <div id="result"></div>
+      
+      <!-- NEW: This div will show the final analysis results -->
+      <div id="analysis-result"></div>
+    </section>
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>
