@@ -1,5 +1,6 @@
 # High-Fidelity Carbon Footprint Quantification from a Single Image: A Comparative Framework Integrating YOLOv8 for Species Classification with ZoE-Depth and MiDaS for Dimensional Analysis
 https://staging.dofc1rnoatrbn.amplifyapp.com/ - try the project and find the co2 value of tree near you
+
 The accurate estimation of carbon stock in forest ecosystems is a critical requirement for addressing
 climate change, supporting sustainable forest management, and enabling transparent environmental
 reporting. Trees play a vital role in sequestering atmospheric carbon dioxide; however, quantifying
